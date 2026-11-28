@@ -138,15 +138,6 @@ function App() {
               backends, microservices on Azure, and full-stack interfaces in React and Angular.
             </p>
 
-            <div className="hero-actions">
-              <a className="button primary" href="#contact">
-                Contact Me
-              </a>
-              <a className="button ghost" href="#projects">
-                View projects
-              </a>
-            </div>
-
             <a className="social-proof" href="#reviews">
               <span className="avatar-stack" aria-hidden="true">
                 {recommendations.map((item) => (
@@ -159,6 +150,15 @@ function App() {
                 {countRelation('Studied together')} classmate
               </span>
             </a>
+
+            <div className="hero-actions">
+              <a className="button primary" href="#contact">
+                Contact Me
+              </a>
+              <a className="button ghost" href="#projects">
+                View projects
+              </a>
+            </div>
           </div>
 
           <DepartureBoard />
@@ -236,7 +236,7 @@ function App() {
         </section>
 
         <section id="skills" className="content-section">
-          <SectionHeading id="skills" eyebrow="Skills" title="The stack, line by line." />
+          <SectionHeading id="skills" eyebrow="Skills" title="Tools I use to build and ship." />
           <SkillLines />
         </section>
 

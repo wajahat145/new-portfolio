@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { sections } from '../data'
+import { BerlinLogo } from './BerlinLogo'
 
 const timeFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Berlin',
@@ -32,13 +33,17 @@ export function DepartureBoard() {
   }, [])
 
   const time = timeFormat.format(now)
+  const hour = Number(time.slice(0, 2))
 
   return (
     <aside className="board" aria-label="Berlin time and quick navigation">
       <div className="board-head">
-        <div>
-          <p className="board-greeting">{greeting(Number(time.slice(0, 2)))} from Berlin</p>
-          <p className="board-date">{dateFormat.format(now)}</p>
+        <div className="board-welcome">
+          <BerlinLogo hour={hour} />
+          <div>
+            <p className="board-greeting">{greeting(hour)}</p>
+            <p className="board-date">{dateFormat.format(now)}</p>
+          </div>
         </div>
         <time className="board-clock">{time}</time>
       </div>

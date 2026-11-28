@@ -20,8 +20,10 @@
         } catch (error) {
           // Storage can be blocked; fall back to the defaults.
         }
-        document.documentElement.dataset.line = line || 'blue'
-        document.documentElement.dataset.mode = mode || 'light'
+        // A saved colour that no longer exists falls back to the default.
+        var isKnownLine = ['blue', 'green', 'amber'].indexOf(line) !== -1
+        document.documentElement.dataset.line = isKnownLine ? line : 'green'
+        document.documentElement.dataset.mode = mode || 'dark'
       })()
     </script>
   </head>

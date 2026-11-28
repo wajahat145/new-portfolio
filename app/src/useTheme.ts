@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 
 export const lineColors = [
-  { id: 'blue', label: 'Blue line' },
   { id: 'green', label: 'Green line' },
+  { id: 'blue', label: 'Blue line' },
   { id: 'amber', label: 'Amber line' },
-  { id: 'red', label: 'Red line' },
 ]
 
 export type Mode = 'light' | 'dark'
@@ -22,7 +21,7 @@ function save(key: string, value: string) {
 }
 
 export function useTheme() {
-  const [line, setLine] = useState(() => root.dataset.line ?? 'blue')
+  const [line, setLine] = useState(() => root.dataset.line ?? 'green')
   const [mode, setMode] = useState<Mode>(() => (root.dataset.mode === 'light' ? 'light' : 'dark'))
 
   useEffect(() => {

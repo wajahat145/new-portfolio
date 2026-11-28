@@ -56,15 +56,6 @@
   --accent: #7a5700;
 }
 
-:root[data-line='red'] {
-  --line: #d02f3b;
-  --accent: #ff8a91;
-}
-
-:root[data-mode='light'][data-line='red'] {
-  --accent: #a81d29;
-}
-
 /* Easter egg. Declared last so it overrides every mode and line. */
 :root[data-night][data-night] {
   --bg: #08031c;
