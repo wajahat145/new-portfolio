@@ -5,9 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Wajahat Haider portfolio - Senior Software Engineer focused on backend systems, healthcare integrations, insurance platforms, banking workflows, and industrial software."
+      content="Wajahat Haider portfolio - Software Engineer in Berlin building production systems across fintech, insurance, and healthcare."
     />
-    <title>Wajahat Haider | Senior Software Engineer</title>
+    <title>Wajahat Haider | Software Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      ;(function () {
+        var line = null
+        var mode = null
+        try {
+          line = localStorage.getItem('line')
+          mode = localStorage.getItem('mode')
+        } catch (error) {
+          // Storage can be blocked; fall back to the defaults.
+        }
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+        document.documentElement.dataset.line = line || 'blue'
+        document.documentElement.dataset.mode = mode || (prefersLight ? 'light' : 'dark')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
