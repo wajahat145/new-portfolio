@@ -1,52 +1,24 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import { ContactIcon } from './components/ContactIcon'
 import { Credentials } from './components/Credentials'
-import { DepartureBoard } from './components/DepartureBoard'
+import { GreetingClock } from './components/GreetingClock'
 import { Recommendations } from './components/Recommendations'
 import { RouteMap } from './components/RouteMap'
 import { SectionHeading } from './components/SectionHeading'
+import { SiteFooter } from './components/SiteFooter'
 import { SkillLines } from './components/SkillLines'
-import { contactItems, focusAreas, profilePhoto, projects, sections, stats } from './data'
+import { focusAreas, heroTags, isShown, profilePhoto, projects, sections, stats } from './data'
 import { recommendations } from './recommendations'
+import { usePage } from './usePage'
 import { lineColors, useTheme } from './useTheme'
 
 const NIGHT_LINE_TAPS = 5
-const email = contactItems.find((item) => item.icon === 'email')!.value
 const countRelation = (relation: string) => recommendations.filter((item) => item.relation === relation).length
 
-function useActiveSection() {
-  const [active, setActive] = useState('')
-
-  useEffect(() => {
-    const update = () => {
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-      const passed = sections.filter((section) => {
-        const element = document.getElementById(section.id)
-        return element !== null && element.getBoundingClientRect().top <= window.innerHeight * 0.35
-      })
-      const current = atBottom ? sections[sections.length - 1] : passed[passed.length - 1]
-      setActive(current?.id ?? '')
-    }
-
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
-
-  return active
-}
-
 function App() {
-  const activeSection = useActiveSection()
+  const page = usePage()
   const { line, mode, chooseLine, toggleMode } = useTheme()
   const [taps, setTaps] = useState(0)
-  const [copied, setCopied] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const nightLine = taps >= NIGHT_LINE_TAPS
 
@@ -63,45 +35,22 @@ function App() {
     document.documentElement.toggleAttribute('data-night', nightLine)
   }, [nightLine])
 
-  useEffect(() => {
-    if (!copied) return
-    const timer = window.setTimeout(() => setCopied(false), 2000)
-    return () => window.clearTimeout(timer)
-  }, [copied])
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(email)
-      setCopied(true)
-    } catch {
-      window.location.href = `mailto:${email}`
-    }
-  }
-
   return (
     <div className="page-shell">
       <header className="topbar">
-        <div className="brand">
-          <button
-            type="button"
-            className="badge"
-            aria-label="Wajahat Haider line badge"
-            onClick={() => setTaps((count) => (count >= NIGHT_LINE_TAPS ? 0 : count + 1))}
-          >
-            WH
-          </button>
-          <a className="brand-name" href="#top">
-            Wajahat Haider
-          </a>
-        </div>
+        <GreetingClock onBadgeClick={() => setTaps((count) => (count >= NIGHT_LINE_TAPS ? 0 : count + 1))} />
 
-        <nav id="site-nav" className={`nav ${menuOpen ? 'is-open' : ''}`} aria-label="Sections">
+        <nav id="site-nav" className={`nav ${menuOpen ? 'is-open' : ''}`} aria-label="Pages">
           {sections.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
-              aria-current={activeSection === section.id ? 'location' : undefined}
-              onClick={() => setMenuOpen(false)}
+              aria-current={page === section.id ? 'page' : undefined}
+              onClick={() => {
+                setMenuOpen(false)
+                // Choosing the page you are already on takes you back to its top.
+                if (window.location.hash === `#${section.id}`) window.scrollTo(0, 0)
+              }}
             >
               {section.label}
             </a>
@@ -146,162 +95,156 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="hero-intro">
-              {profilePhoto && <img className="profile-photo" src={profilePhoto} alt="Wajahat Haider" width="400" height="400" />}
-              <p className="availability-pill">Available for opportunities in Germany</p>
-            </div>
-            <h1>
-              Wajahat <span>Haider</span>
-            </h1>
-            <p className="hero-role">Software Engineer</p>
-            <p className="hero-text">
-              I’ve spent 5+ years building production systems across fintech, insurance, and healthcare: C# and Node
-              backends, microservices on Azure, and full-stack interfaces in React and Angular.
-            </p>
-
-            <a className="social-proof" href="#reviews">
-              <span className="avatar-stack" aria-hidden="true">
-                {recommendations.map((item) => (
-                  <img key={item.id} src={`/recommendations/${item.id}.png`} alt="" width="100" height="100" />
-                ))}
-              </span>
-              <span>
-                <strong>{recommendations.length} LinkedIn recommendations</strong>
-                from {countRelation('Direct manager')} direct managers, {countRelation('Same team')} teammates, and{' '}
-                {countRelation('Studied together')} classmate
-              </span>
-            </a>
-
-            <div className="hero-actions">
-              <a className="button primary" href="#contact">
-                Contact Me
-              </a>
-              <a className="button ghost" href="#projects">
-                View projects
-              </a>
-            </div>
-          </div>
-
-          <DepartureBoard />
-        </section>
-
         {nightLine && (
           <p className="night-notice" role="status">
-            Night line unlocked. Tap the WH badge once more to return to regular service.
+            Night line unlocked. Tap the Berlin badge once more to return to regular service.
           </p>
         )}
 
-        <section className="stats" aria-label="At a glance">
-          {stats.map((stat) => (
-            <article key={stat.label} className="card stat-card">
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </article>
-          ))}
-        </section>
+        {page === 'home' && (
+          <>
+            <section className="hero">
+              <div className="hero-copy">
+                <p className="availability-pill">Berlin, Germany · Open to opportunities</p>
+                <h1>
+                  Wajahat <span>Haider</span>
+                </h1>
+                <p className="hero-role">Software Engineer</p>
+                <h2 className="hero-tagline">Building reliable backend systems for complex business domains.</h2>
+                <p className="hero-text">
+                  6+ years across fintech, insurance, healthcare, PropTech, and industrial software. Focused on C#, .NET,
+                  distributed systems, cloud engineering, and full-stack development.
+                </p>
 
-        <section id="reviews" className="content-section">
-          <SectionHeading id="reviews" eyebrow="Recommendations" title="From people I’ve worked and studied with." />
-          <Recommendations />
-        </section>
+                <ul className="tech-list hero-tags" aria-label="Focus">
+                  {heroTags.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
 
-        <section id="about" className="content-section">
-          <SectionHeading id="about" eyebrow="About" title="What I build." />
+                <a className="social-proof" href="#recommendations">
+                  <span className="avatar-stack" aria-hidden="true">
+                    {recommendations.map((item) => (
+                      <img key={item.id} src={`/recommendations/${item.id}.png`} alt="" width="100" height="100" />
+                    ))}
+                  </span>
+                  <span>
+                    <strong>{recommendations.length} LinkedIn recommendations</strong>
+                    {countRelation('Direct manager')} managers · {countRelation('Same team')} teammates ·{' '}
+                    {countRelation('Studied together')} peer
+                  </span>
+                </a>
+              </div>
 
-          <p className="section-lead">
-            I care about continuous learning and adapting to what the problem actually needs.
-          </p>
+              {profilePhoto && <img className="profile-photo" src={profilePhoto} alt="Wajahat Haider" width="400" height="400" />}
+            </section>
 
-          <div className="focus-grid">
-            {focusAreas.map((item) => (
-              <article key={item.title} className="card info-card">
-                <h4>{item.title}</h4>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+            <section className="stats" aria-label="At a glance">
+              {stats.map((stat) => (
+                <article key={stat.label} className="card stat-card">
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </article>
+              ))}
+            </section>
 
-        <section id="experience" className="content-section">
-          <SectionHeading id="experience" eyebrow="Experience" title="The route so far." />
-          <RouteMap />
-        </section>
+            {isShown('about') && (
+              <section id="about" className="content-section">
+                <SectionHeading eyebrow="About" title="What I build." />
 
-        <section id="projects" className="content-section">
-          <SectionHeading
-            id="projects"
-            eyebrow="Featured Work"
-            title="Projects across healthcare, mortgages, insurance, banking, and payroll."
-          />
+                <p className="section-lead">
+                  I enjoy solving complex engineering problems, building reliable systems, and continuously learning the
+                  technologies that best fit the problem.
+                </p>
 
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <article key={project.name} className="ticket">
-                <div className="ticket-main">
-                  <p className="kicker">{project.company}</p>
-                  <h4>{project.name}</h4>
-                  <p className="ticket-impact">{project.impact}</p>
-                  <p className="ticket-description">{project.description}</p>
+                <div className="focus-grid">
+                  {focusAreas.map((item) => (
+                    <article key={item.title} className="card info-card">
+                      <h4>{item.title}</h4>
+                      <p>{item.text}</p>
+                    </article>
+                  ))}
                 </div>
-                <div className="ticket-stub">
-                  <span className="tag">{project.domain}</span>
-                  {project.link && (
-                    <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}>
-                      Visit →
-                    </a>
-                  )}
+              </section>
+            )}
+
+            {isShown('projects') && (
+              <section id="projects" className="content-section">
+                <SectionHeading
+                  eyebrow="Featured Work"
+                  title="Projects across healthcare, mortgages, insurance, banking, and payroll."
+                />
+
+                <div className="projects-grid">
+                  {projects.map((project) => (
+                    <article key={project.name} className="ticket">
+                      <div className="ticket-main">
+                        <p className="kicker">{project.company}</p>
+                        <h4>{project.name}</h4>
+                        <p className="ticket-summary">{project.summary}</p>
+                        <p className="ticket-description">
+                          <strong>My contribution:</strong> {project.contribution}
+                        </p>
+                        {project.technologies.length > 0 && (
+                          <ul className="tech-list" aria-label="Technologies">
+                            {project.technologies.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                      <div className="ticket-stub">
+                        <span className="tag">{project.domain}</span>
+                        {project.link && (
+                          <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}>
+                            Visit →
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))}
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
+              </section>
+            )}
 
-        <section id="skills" className="content-section">
-          <SectionHeading id="skills" eyebrow="Skills" title="Tools I use to build and ship." />
-          <SkillLines />
-        </section>
+            {isShown('skills') && (
+              <section id="skills" className="content-section">
+                <SectionHeading eyebrow="Skills" title="Technical expertise." />
+                <p className="section-lead">
+                  Technologies and engineering practices I use to design, build, and operate software systems.
+                </p>
+                <SkillLines />
+              </section>
+            )}
+          </>
+        )}
 
-        <section id="credentials" className="content-section">
-          <SectionHeading id="credentials" eyebrow="Credentials" title="Certificates, contests, and languages." />
-          <Credentials />
-        </section>
+        {page === 'experience' && (
+          <>
+            <section id="experience" className="content-section page-start">
+              <SectionHeading eyebrow="Experience" title="The route so far." />
+              <RouteMap />
+            </section>
 
-        <section id="contact" className="content-section contact-section">
-          <SectionHeading id="contact" eyebrow="Contact" title="Next stop: your team." />
+            {isShown('credentials') && (
+              <section id="credentials" className="content-section">
+                <SectionHeading eyebrow="Credentials" title="Learning, contests, and languages." />
+                <Credentials />
+              </section>
+            )}
+          </>
+        )}
 
-          <div className="contact-actions">
-            <p className="availability-pill">Available for opportunities in Germany</p>
-            <button type="button" className="button ghost small" onClick={copyEmail}>
-              <span aria-live="polite">{copied ? 'Email copied ✓' : 'Copy email'}</span>
-            </button>
-          </div>
-
-          <div className="contact-grid">
-            {contactItems.map((item) => (
-              <a
-                key={item.label}
-                className="card contact-card"
-                href={item.href}
-                target={item.href.startsWith('http') ? '_blank' : undefined}
-                rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-              >
-                <span className="contact-icon">
-                  <ContactIcon type={item.icon} />
-                </span>
-                <span className="contact-label">{item.label}</span>
-                <strong className="contact-value">{item.value}</strong>
-              </a>
-            ))}
-          </div>
-        </section>
+        {page === 'recommendations' && (
+          <section id="recommendations" className="content-section page-start">
+            <SectionHeading eyebrow="Feedback" title="Recommendations" />
+            <p className="section-lead">Feedback from managers, teammates, and people I’ve worked and studied with.</p>
+            <Recommendations />
+          </section>
+        )}
       </main>
 
-      <footer className="footer">
-        <p>&copy; 2026 Wajahat Haider. All rights reserved.</p>
-        <p>Built with React · Vite · Custom CSS</p>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

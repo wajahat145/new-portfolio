@@ -1,13 +1,26 @@
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { linkedin } from '../data'
 import { recommendations } from '../recommendations'
 
 const SWIPE_DISTANCE = 50
-// Phones shorten quotes longer than this to the paragraph with the highlight.
-const LONG_QUOTE = 360
+// Matches the width where the CSS switches from three cards to one.
+const WIDE_SCREEN = '(min-width: 961px)'
 const total = recommendations.length
 
 const photo = (id: string) => `/recommendations/${id}.png`
+
+function useWideScreen() {
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE_SCREEN).matches)
+
+  useEffect(() => {
+    const query = window.matchMedia(WIDE_SCREEN)
+    const update = () => setWide(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  return wide
+}
 
 function Quote({ text, highlight }: { text: string; highlight: string }) {
   const start = text.indexOf(highlight)
@@ -23,18 +36,30 @@ function Quote({ text, highlight }: { text: string; highlight: string }) {
 }
 
 export function Recommendations() {
+  const perPage = useWideScreen() ? 3 : 1
   const [index, setIndex] = useState(0)
-  const swipeStart = useRef<number | null>(null)
-  const current = recommendations[index]
+  const [backwards, setBackwards] = useState(false)
   const [openId, setOpenId] = useState('')
-  const isLong = current.paragraphs.length > 1 && current.paragraphs.join(' ').length > LONG_QUOTE
-  const isOpen = openId === current.id
+  const swipeStart = useRef<number | null>(null)
 
-  const go = (next: number) => setIndex((next + total) % total)
+  const pages = Math.ceil(total / perPage)
+  const page = Math.floor(index / perPage)
+  const first = page * perPage
+  const visible = recommendations.slice(first, first + perPage)
+  const last = first + visible.length
+
+  const show = (position: number, isBackwards: boolean) => {
+    setIndex(position)
+    setBackwards(isBackwards)
+    setOpenId('')
+  }
+
+  // Moves a whole page at a time and wraps at both ends.
+  const turn = (step: 1 | -1) => show(((page + step + pages) % pages) * perPage, step === -1)
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'ArrowLeft') go(index - 1)
-    if (event.key === 'ArrowRight') go(index + 1)
+    if (event.key === 'ArrowLeft') turn(-1)
+    if (event.key === 'ArrowRight') turn(1)
   }
 
   const onPointerDown = (event: PointerEvent) => {
@@ -45,7 +70,7 @@ export function Recommendations() {
     if (swipeStart.current === null) return
     const distance = event.clientX - swipeStart.current
     swipeStart.current = null
-    if (Math.abs(distance) >= SWIPE_DISTANCE) go(index + (distance < 0 ? 1 : -1))
+    if (Math.abs(distance) >= SWIPE_DISTANCE) turn(distance < 0 ? 1 : -1)
   }
 
   return (
@@ -56,9 +81,9 @@ export function Recommendations() {
       aria-label="Recommendations"
       onKeyDown={onKeyDown}
     >
-      {/* Controls sit above the quote so they stay put when its length changes. */}
+      {/* Controls sit above the quotes so they stay put when the height changes. */}
       <div className="reviewer-bar">
-        <button type="button" className="arrow arrow-prev" aria-label="Previous recommendation" onClick={() => go(index - 1)}>
+        <button type="button" className="arrow arrow-prev" aria-label="Previous recommendations" onClick={() => turn(-1)}>
           ←
         </button>
         <ul className="reviewers" style={{ '--count': total } as CSSProperties}>
@@ -66,67 +91,74 @@ export function Recommendations() {
             <li key={item.id}>
               <button
                 type="button"
-                className="reviewer"
+                className={`reviewer ${visible.includes(item) ? 'is-shown' : ''}`}
                 aria-label={`Recommendation from ${item.name}`}
-                aria-pressed={position === index}
+                aria-pressed={visible.includes(item)}
                 title={item.name}
-                onClick={() => setIndex(position)}
+                onClick={() => show(position, position < index)}
               >
                 <img src={photo(item.id)} alt="" width="100" height="100" />
               </button>
             </li>
           ))}
         </ul>
-        <button type="button" className="arrow arrow-next" aria-label="Next recommendation" onClick={() => go(index + 1)}>
+        <button type="button" className="arrow arrow-next" aria-label="Next recommendations" onClick={() => turn(1)}>
           →
         </button>
       </div>
 
       <div aria-live="polite">
-        <figure
-          key={current.id}
-          className={`card review ${isLong && !isOpen ? 'is-collapsed' : ''}`}
+        {/* A new key per page replays the slide animation. */}
+        <div
+          key={page}
+          className={`review-grid ${backwards ? 'from-left' : 'from-right'}`}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
         >
-          <figcaption>
-            <img src={photo(current.id)} alt={current.name} width="100" height="100" />
-            <div className="review-author">
-              <strong>{current.name}</strong>
-              <span>{current.headline}</span>
-              <div className="review-tags">
-                <span className={`tag ${current.relation === 'Direct manager' ? 'tag-solid' : ''}`}>
-                  {current.relation}
-                </span>
-                <span>{current.date}</span>
-              </div>
-            </div>
-          </figcaption>
-          <blockquote>
-            {current.paragraphs.map((paragraph) => (
-              <Quote key={paragraph} text={paragraph} highlight={current.highlight} />
-            ))}
-          </blockquote>
-        </figure>
-      </div>
+          {visible.map((item) => {
+            const isOpen = openId === item.id
+            const canExpand = item.paragraphs.length > 1
 
-      {isLong && (
-        <button
-          type="button"
-          className="button ghost small review-more"
-          aria-expanded={isOpen}
-          onClick={() => setOpenId(isOpen ? '' : current.id)}
-        >
-          {isOpen ? 'Show less' : 'Read full recommendation'}
-        </button>
-      )}
+            return (
+              <figure key={item.id} className={`card review ${canExpand && !isOpen ? 'is-collapsed' : ''}`}>
+                <figcaption>
+                  <img src={photo(item.id)} alt={item.name} width="100" height="100" />
+                  <div className="review-author">
+                    <strong>{item.name}</strong>
+                    <span>{item.headline}</span>
+                  </div>
+                </figcaption>
+                <div className="review-tags">
+                  <span className={`tag ${item.relation === 'Direct manager' ? 'tag-solid' : ''}`}>{item.relation}</span>
+                  <span>{item.date}</span>
+                </div>
+                <blockquote>
+                  {item.paragraphs.map((paragraph) => (
+                    <Quote key={paragraph} text={paragraph} highlight={item.highlight} />
+                  ))}
+                </blockquote>
+                {canExpand && (
+                  <button
+                    type="button"
+                    className="review-more"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenId(isOpen ? '' : item.id)}
+                  >
+                    {isOpen ? 'Show less' : 'Read full recommendation'}
+                  </button>
+                )}
+              </figure>
+            )
+          })}
+        </div>
+      </div>
 
       <p className="review-foot">
         <span>
-          {index + 1} of {total}
+          {visible.length > 1 ? `${first + 1}–${last}` : last} of {total}
         </span>
         <a href={`${linkedin}details/recommendations/`} target="_blank" rel="noreferrer">
-          Read them on LinkedIn →
+          Read all {total} on LinkedIn →
         </a>
       </p>
     </div>

@@ -1,104 +1,109 @@
-import { recommendations } from './recommendations'
-
 export const linkedin = 'https://www.linkedin.com/in/dev-wajahat/'
 
 // A file in app/public/. Set to '' to hide the photo.
 export const profilePhoto: string = '/me.png'
 
-// Scale figures describe the companies and platforms, as worded in the LinkedIn summary.
+export const heroTags = ['Backend Engineering', '.NET & C#', 'Azure', 'Microservices']
+
+// Scale figures describe the companies and platforms, not personal totals.
 export const stats = [
-  { value: '5+', label: 'Years building production systems' },
-  { value: '£10B', label: 'In annual insurance premiums at companies I shipped for' },
-  { value: '9.1M+', label: 'Registered banking users, with 75,000+ agents' },
-  { value: '400+', label: 'German rehab clinics in clinical workflows, with 59,000+ suppliers' },
+  { value: '6+', label: 'Years of software engineering experience' },
+  { value: '75,000+', label: 'Banking agents on platforms I worked on' },
+  { value: '430,000+', label: 'Monthly API requests on an insurance platform I built for' },
+  { value: '500', label: 'Rehabilitation clinics in healthcare workflow scope' },
 ]
 
 export const skillLines = [
   {
     id: 'backend',
-    label: 'Backend & Languages',
+    label: 'Backend Engineering',
     color: '#2f80ed',
-    skills: ['C#', '.NET 10', '.NET 8', '.NET Core', 'ASP.NET Core', 'Node.js', 'NestJS', 'TypeScript', 'JavaScript', 'Python', 'Express.js'],
+    skills: ['C#', '.NET', 'ASP.NET Core', 'Node.js', 'TypeScript', 'NestJS', 'JavaScript', 'Python', 'Express.js', 'Entity Framework Core'],
   },
   {
     id: 'frontend',
-    label: 'Frontend',
+    label: 'Frontend Development',
     color: '#12b5cb',
-    skills: ['React', 'Next.js', 'Angular', 'TypeScript', 'HTML/CSS', 'Material UI', 'AG-Grid', 'RxJS'],
+    skills: ['React', 'Next.js', 'Angular', 'Blazor', 'HTML', 'CSS', 'Material UI', 'AG-Grid', 'RxJS'],
   },
   {
     id: 'architecture',
-    label: 'APIs & Architecture',
+    label: 'Architecture & APIs',
     color: '#8b5cf6',
-    skills: ['REST APIs', 'Microservices', 'Event-Driven Architecture', 'CQRS', 'gRPC', 'GraphQL', 'Domain-Driven Design'],
+    skills: ['REST APIs', 'Microservices', 'Distributed Systems', 'Event-Driven Architecture', 'CQRS', 'Domain-Driven Design', 'gRPC', 'GraphQL'],
   },
   {
     id: 'cloud',
     label: 'Cloud & Infrastructure',
     color: '#f2994a',
-    skills: ['Azure', 'GCP', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Infrastructure as Code'],
+    skills: ['Microsoft Azure', 'Docker', 'AWS', 'GCP', 'Kubernetes', 'Terraform', 'Infrastructure as Code'],
   },
   {
     id: 'data',
-    label: 'Databases',
+    label: 'Databases & Data',
     color: '#27ae60',
-    skills: ['PostgreSQL', 'SQL Server', 'Oracle', 'MySQL', 'MongoDB', 'Redis', 'Entity Framework Core', 'Query Optimization'],
+    skills: ['PostgreSQL', 'SQL Server', 'Oracle', 'MySQL', 'MongoDB', 'Redis', 'Query Optimization', 'Database Design'],
   },
   {
-    id: 'devops',
-    label: 'DevOps & CI/CD',
+    id: 'quality',
+    label: 'Quality & Observability',
     color: '#eb5757',
-    skills: ['GitHub Actions', 'GitLab CI/CD', 'Azure DevOps', 'Jenkins', 'Git'],
+    skills: ['xUnit', 'Jest', 'Playwright', 'Unit Testing', 'Integration Testing', 'TDD', 'OpenTelemetry', 'Prometheus', 'Grafana', 'ELK Stack', 'Application Insights'],
   },
-  {
-    id: 'observability',
-    label: 'Observability',
-    color: '#f2c94c',
-    skills: ['ELK Stack', 'Grafana', 'Prometheus', 'Application Insights', 'Datadog', 'OpenTelemetry', 'Jaeger'],
-  },
-  {
-    id: 'testing',
-    label: 'Testing',
-    color: '#9bc53d',
-    skills: ['Unit Testing', 'Integration Testing', 'xUnit', 'Jest', 'TDD', 'Playwright'],
-  },
+]
+
+// Shown below the main categories.
+export const extraSkills = [
   {
     id: 'domain',
-    label: 'Domain',
+    label: 'Industry Expertise',
     color: '#ec5c9b',
-    skills: ['FHIR', 'HL7 v2', 'Healthcare IT', 'FinTech'],
+    skills: ['Healthcare IT', 'FHIR', 'HL7 v2', 'FinTech', 'Insurance', 'Industrial IoT'],
   },
   {
     id: 'practices',
-    label: 'Practices',
+    label: 'Engineering Practices',
     color: '#8d99ae',
     skills: [
-      'Agile/Scrum',
       'SOLID Principles',
       'Clean Code',
       'Code Reviews',
       'Technical Leadership',
       'Mentoring',
-      'AI-Assisted Development',
-      'GitHub Copilot',
       'Performance Optimization',
-      'Distributed Systems',
+      'AI-Assisted Development',
     ],
   },
 ]
 
+// The skills best supported by the work history get a stronger badge.
+export const coreSkills = new Set([
+  'C#',
+  '.NET',
+  'ASP.NET Core',
+  'Node.js',
+  'TypeScript',
+  'Microsoft Azure',
+  'SQL Server',
+  'PostgreSQL',
+  'Microservices',
+  'REST APIs',
+  'Docker',
+  'Distributed Systems',
+])
+
 export const focusAreas = [
   {
-    title: 'Backend & Cloud',
-    text: 'Backend services on Docker and Kubernetes, distributed microservices on Azure, and REST APIs under sustained load.',
+    title: 'Backend & Cloud Engineering',
+    text: 'Design and develop scalable backend services using C#/.NET and Node.js, building REST APIs, distributed microservices, and cloud-native workloads with Azure, Docker, and Kubernetes.',
   },
   {
-    title: 'Full Stack',
-    text: 'C# and Node on multi-database backends (PostgreSQL, SQL Server, Oracle), with TypeScript across React and Angular on the frontend.',
+    title: 'Full-Stack Development',
+    text: 'Build end-to-end enterprise applications, from backend services and database architecture to responsive interfaces using React, Angular, and TypeScript.',
   },
   {
-    title: 'Complex Domains',
-    text: 'My work sits in regulated and process-heavy environments including fintech, insurance, healthcare, and industrial software.',
+    title: 'Complex Business Domains',
+    text: 'Experience working across fintech, insurance, healthcare, and industrial software, where data integrity, integration reliability, security, and complex business workflows matter.',
   },
 ]
 
@@ -108,45 +113,52 @@ export const projects = [
     company: 'Verbund Pflegehilfe',
     domain: 'Healthcare',
     link: 'https://entlassmanager.pflegehilfe.org/',
-    impact: 'Delivered the AHB feature and supported digital discharge-management workflows.',
-    description:
-      'Built healthcare workflows for social services and clinic coordination, with a focus on reliable backend behavior, practical UI flows, and domain-heavy integrations.',
+    summary: 'Multi-tenant healthcare SaaS supporting German hospital discharge-management workflows.',
+    contribution:
+      'Delivered the AHB document-generation service supporting 500 clinics and 49,000+ suppliers, implemented backend workflows, and automated document verification to reduce release verification time by 50%.',
+    technologies: ['C#', 'ASP.NET Core', 'EF Core', 'Azure SQL', 'Docker', 'React', 'TypeScript'],
   },
   {
     name: 'Instant Mortgage',
     company: 'PRYPCO',
-    domain: 'Mortgage',
+    domain: 'Mortgage / FinTech',
     link: 'https://prypco.com/mortgage',
-    impact: 'Backend engineering on PRYPCO’s instant digital mortgage pre-approval product.',
-    description:
-      'InstaMortgage is designed to help eligible buyers get mortgage pre-approval in just 2 minutes, completely online, with no paperwork or branch visits.',
+    summary:
+      'Digital mortgage pre-approval platform designed to simplify the home financing process through an online application journey.',
+    contribution:
+      'Developed backend workflows for buyer mortgage applications from submission through approval, integrated external approval APIs, and connected the application workflows with Salesforce.',
+    technologies: ['C#', '.NET Core', 'ASP.NET Core', 'Azure', 'Docker', 'Microservices', 'REST APIs', 'Salesforce'],
   },
   {
     name: 'Orca Insurance Platform',
     company: 'Imaginera',
     domain: 'Insurance',
     link: 'https://www.imaginera.co.uk/product',
-    impact: 'Worked on insurance workflows with strong emphasis on backend reliability and maintainability.',
-    description:
-      'Contributed to insurance product workflows and internal platform modules, with emphasis on backend reliability, SQL performance, and maintainable business logic.',
+    summary:
+      'Enterprise insurance platform supporting financial transactions and business workflows for five international insurance companies.',
+    contribution:
+      'Built REST APIs, validation workflows, and asynchronous sanction-screening pipelines. Improved slow-request response times by 37%.',
+    technologies: ['.NET', 'SQL Server', 'Azure Service Bus', 'Redis', 'EF Core', 'Dapper'],
   },
   {
     name: 'Konnect by HBL',
     company: 'HBL',
     domain: 'Banking',
     link: 'https://www.hbl.com/personal/konnect/agent',
-    impact: 'Supported digital banking and wallet flows for transfers, payments, and customer-facing transaction journeys.',
-    description:
-      'Worked in fintech on branchless banking capabilities and transaction-driven experiences where correctness, performance, and integration quality matter.',
+    summary: 'Branchless banking platform supporting merchant services, bill payments, and money transfers.',
+    contribution:
+      'Developed C# and Node.js services, contributed to Kafka-based payment workflows, and optimized Oracle database performance.',
+    technologies: ['C#', 'Node.js', 'Angular', 'Kafka', 'Oracle', 'Prometheus'],
   },
   {
     name: 'TimePay & Payroll',
     company: 'Starsys Solutions',
     domain: 'Industrial IT',
     link: 'https://starsyssolutions.com/',
-    impact: 'Built software around attendance, payroll, GPS tracking, and hardware-adjacent business automation.',
-    description:
-      'Developed product modules in an industrial IT setting that combined business workflows, operational reporting, and SDK-style integration work.',
+    summary: 'Industrial software combining attendance, payroll, GPS tracking, device connectivity, and operational workflows.',
+    contribution:
+      'Built background services and APIs collecting live device data from 150+ devices across 12 sites, along with configuration and diagnostic interfaces.',
+    technologies: ['C#', '.NET', 'Blazor', 'Angular', 'PostgreSQL'],
   },
 ]
 
@@ -159,77 +171,115 @@ type Stop = {
   role: string
   earlierRole?: string
   summary?: string
+  highlights?: { value: string; label: string }[]
   bullets: string[]
+  technologies?: string[]
+  // Name of the matching entry in `projects`, used for the product link.
+  project?: string
 }
 
 // Oldest first, so the route map reads from the first stop to the current one.
 export const experience: Stop[] = [
   {
     company: 'Starsys Solutions',
+    project: 'TimePay & Payroll',
     period: 'Jul 2020 – Feb 2022',
     stop: 'Jul 2020',
-    type: 'Full-time · Karachi, on-site',
-    domain: 'Industrial IT',
+    type: 'Full-time · Karachi, Pakistan, on-site',
+    domain: 'Industrial IoT',
     role: 'Full Stack Engineer',
-    summary: 'Built workforce-management and operational software with payroll, GPS tracking, and integration-heavy modules.',
+    summary:
+      'Developed industrial IoT applications connecting device-level data collection with business operations, monitoring, and reporting.',
     bullets: [
-      'Developed product modules for attendance, payroll, and workforce automation.',
-      'Worked close to business processes and reporting-oriented product requirements.',
-      'Built software in an environment that included hardware-adjacent integration work.',
+      'Built C# background services and REST APIs collecting live data from 150+ devices across 12 operational sites into PostgreSQL.',
+      'Optimized PostgreSQL schemas and indexes for timestamp-based workloads, improving large-query and reporting performance by 25%.',
+      'Developed Blazor and Angular applications for device configuration and diagnostics, replacing manual operator processes.',
+      'Introduced the team’s first automated CI build pipeline and unit testing suite to improve release quality.',
     ],
+    technologies: ['C#', '.NET', 'Blazor', 'Angular', 'PostgreSQL', 'REST APIs', 'Background Services', 'CI/CD'],
   },
   {
-    company: 'HBL',
+    company: 'HBL Konnect',
+    project: 'Konnect by HBL',
     period: 'Mar 2022 – Aug 2023',
     stop: 'Mar 2022',
-    type: 'Full-time · Karachi, on-site',
-    domain: 'Banking',
+    type: 'Full-time · Karachi, Pakistan, on-site',
+    domain: 'FinTech & Payments',
     role: 'Product Development Engineer',
     earlierRole: 'Joined as Software Engineer (Mar – Dec 2022), then Product Development Engineer (Jan – Aug 2023).',
-    summary: 'Contributed to transaction-oriented banking systems supporting customer-facing financial flows.',
+    summary:
+      'Developed backend services and payment workflows for a large-scale branchless banking platform serving millions of customers and 75,000+ agents.',
     bullets: [
-      'Worked on banking and wallet-related product workflows.',
-      'Built software around correctness, integration quality, and operational reliability.',
-      'Supported payments and transaction-heavy systems in a fintech environment.',
+      'Built and scaled C# and Node.js services and REST APIs supporting merchant onboarding, bill payments, and money-transfer routing.',
+      'Contributed to Kafka-based payment and messaging workflows using CQRS, with Python scripts for pre-processing data validation.',
+      'Improved Oracle database performance through schema redesign, indexing, and query-plan optimization, increasing transaction throughput by 25% and reducing average API response time by 37%.',
+      'Standardized API contracts with web, mobile, and communications teams and implemented role-based access control to streamline cross-team integrations.',
+      'Implemented centralized monitoring and automated health checks using Prometheus and Grafana, supporting 99.9% platform availability.',
     ],
+    technologies: ['C#', '.NET', 'Node.js', 'Angular', 'TypeScript', 'REST APIs', 'Kafka', 'CQRS', 'Oracle', 'Python', 'Prometheus', 'Grafana'],
   },
   {
     company: 'Imaginera',
+    project: 'Orca Insurance Platform',
     period: 'Sep 2023 – Jul 2025',
     stop: 'Sep 2023',
-    type: 'Full-time · Oxford, remote',
-    domain: 'Insurance',
+    type: 'Full-time · Oxford, UK, remote',
+    domain: 'Insurance SaaS',
     role: 'Software Engineer',
-    summary: 'Worked on insurance software where clean backend structure, SQL performance, and delivery consistency mattered.',
+    summary:
+      'Built and optimized backend services for an international insurance platform supporting high-volume financial transactions and business workflows.',
     bullets: [
-      'Contributed to insurance workflows with emphasis on backend reliability and maintainable business logic.',
-      'Improved SQL-facing application behavior and supported stable feature delivery.',
-      'Worked in a product context where architecture and operational quality both mattered.',
+      'Developed REST APIs across a multi-team platform handling 430,000+ monthly requests and supporting an engine processing 50,000+ monthly bank transactions for five international insurance companies.',
+      'Built an Azure Service Bus processing pipeline for 5,000+ monthly sanction-screening submissions, implementing status tracking, safe retries, and duplicate-processing protection.',
+      'Developed a configurable validation framework for business workflows, reducing operator error-resolution time by 30%.',
+      'Improved slow-request response times by 37% through SQL Server indexing, Redis caching, query batching, and optimized data-access patterns using EF Core and Dapper.',
+      'Translated business requirements into scoped engineering tasks and communicated technical decisions across teams.',
     ],
+    technologies: ['C#', '.NET', 'ASP.NET Core', 'REST APIs', 'SQL Server', 'Azure Service Bus', 'Redis', 'EF Core', 'Dapper'],
   },
   {
     company: 'PRYPCO',
+    project: 'Instant Mortgage',
     period: 'Jul 2025 – Dec 2025',
     stop: 'Jul 2025',
     type: 'Contract · Remote',
-    domain: 'Mortgage',
+    domain: 'PropTech & FinTech',
     role: 'Backend Engineer',
-    summary: 'Backend engineering on Instant Mortgage, PRYPCO’s instant digital mortgage pre-approval product.',
-    bullets: [],
+    summary:
+      'Worked on backend engineering for PRYPCO’s PropTech and FinTech applications, contributing to an end-to-end buyer mortgage journey using C#, .NET, and microservices.',
+    bullets: [
+      'Developed backend workflows to capture buyer information and manage mortgage applications from submission through approval.',
+      'Integrated external approval APIs to process applications and retrieve approval outcomes.',
+      'Connected application workflows with Salesforce, progressing customer records from leads to opportunities.',
+      'Supported Emirates ID verification as part of buyer identity validation.',
+      'Implemented approval-based document workflows, making relevant documents accessible to buyers after approval.',
+      'Contributed to testing, code reviews, debugging, and cloud deployment activities.',
+    ],
+    technologies: ['C#', '.NET Core', 'ASP.NET Core', 'Azure', 'Docker', 'Microservices', 'REST APIs', 'Salesforce'],
   },
   {
     company: 'Verbund Pflegehilfe',
+    project: 'Entlass-Manager',
     period: 'Nov 2025 – Apr 2026',
     stop: 'Nov 2025',
-    type: 'Contract · Germany, on-site',
-    domain: 'Healthcare',
+    type: 'Contract · Berlin, Germany, on-site',
+    domain: 'Healthcare SaaS',
     role: 'Software Engineer',
-    summary: 'Built digital discharge-management workflows with strong backend ownership and integration-heavy product delivery.',
-    bullets: [
-      'Delivered the AHB feature and supported domain-heavy clinic workflows.',
-      'Worked across backend services, APIs, database changes, and practical UI flows.',
-      'Handled healthcare integrations shaped by FHIR R4, HL7 v2, and KIS-related requirements.',
+    summary:
+      'Delivered end-to-end features for Entlassmanager, a multi-tenant SaaS platform supporting hospital discharge-management workflows in Germany.',
+    highlights: [
+      { value: '50%', label: 'Less release verification time' },
+      { value: '500', label: 'Clinics supported' },
+      { value: '49K+', label: 'Suppliers supported' },
     ],
+    bullets: [
+      'Delivered features end to end by translating requirements into technical concepts and implementing REST APIs, data-access solutions, and React interfaces using C#, ASP.NET Core, EF Core, and Azure SQL.',
+      'Built a multi-tenant service using Domain-Driven Design and Docker to generate rehabilitation (AHB) documents for 500 clinics and 49,000+ suppliers, supporting regional and insurer-specific templates across GKV, PKV, and DRV.',
+      'Automated C5 compliance evidence collection from Azure resources using Azure Functions, supporting GDPR processes, vulnerability remediation, internal security testing, and customer-specific data-residency requirements.',
+      'Supported hospital and KIS integrations through Gateway development, hospital-specific configuration, and technical investigations for Product Managers.',
+      'Improved release quality by introducing unit and integration tests into the CI/CD pipeline and participating in code reviews.',
+    ],
+    technologies: ['C#', '.NET', 'ASP.NET Core', 'EF Core', 'Azure SQL', 'Azure Functions', 'Docker', 'React', 'TypeScript', 'Python', 'REST APIs', 'CI/CD'],
   },
   {
     company: 'Freelance',
@@ -241,27 +291,94 @@ export const experience: Stop[] = [
   },
 ]
 
+// Most relevant first: the page shows the first six and keeps the rest behind a button.
+// Skills are the ones LinkedIn lists. Entries without a completion date show a note
+// instead. The Anthropic entry is an exam-prep course, as its title says.
 export const certifications = [
-  // No completion date supplied for these two. The first is an exam-prep course, not the exam certificate.
+  {
+    title: 'Software Architecture: Patterns for Developers',
+    issuer: 'LinkedIn',
+    date: 'Nov 2026',
+    note: '',
+    skills: ['Software Design Patterns', 'Software Architectural Design'],
+  },
+  {
+    title: 'Mastering Observability with OpenTelemetry',
+    issuer: 'LinkedIn',
+    date: 'Nov 2026',
+    note: '',
+    skills: ['Grafana', 'Jaeger'],
+  },
+  {
+    title: 'Docker on Azure',
+    issuer: 'LinkedIn',
+    date: 'Mar 2025',
+    note: '',
+    skills: ['Microsoft Azure', 'Docker Products'],
+  },
+  {
+    title: 'Building RESTful APIs with Node.js and Express',
+    issuer: 'LinkedIn',
+    date: 'Apr 2025',
+    note: '',
+    skills: ['Node.js', 'Express.js'],
+  },
   {
     title: 'Anthropic Claude Certified Developer Foundations (CCDV-F) Cert Prep',
-    issuer: 'Course by Tutorials Dojo · LinkedIn',
-    date: '',
+    issuer: 'Tutorials Dojo · LinkedIn',
+    date: 'Nov 2026',
+    note: '',
+    skills: ['Agentic AI Development', 'Anthropic Claude'],
+  },
+  {
+    title: 'Blazor Hybrid Development with .NET',
+    issuer: 'LinkedIn',
+    date: 'Nov 2026',
+    note: '',
+    skills: ['Blazor'],
   },
   {
     title: 'Career Essentials in Generative AI by Microsoft and LinkedIn',
-    issuer: 'Learning path · Microsoft and LinkedIn',
+    issuer: 'Microsoft · LinkedIn',
     date: '',
+    note: 'Learning path',
+    skills: [],
   },
-  { title: '.NET UI Big Picture: Desktop, ASP.NET and Cross-Platform', issuer: 'LinkedIn', date: 'Nov 2026' },
-  { title: 'Software Architecture: Patterns for Developers', issuer: 'LinkedIn', date: 'Nov 2026' },
-  { title: 'Mastering Observability with OpenTelemetry', issuer: 'LinkedIn', date: 'Nov 2026' },
-  { title: 'Build a Microservice with Go', issuer: 'LinkedIn', date: 'Jun 2026' },
-  { title: 'Learning Go', issuer: 'LinkedIn', date: 'Jun 2026' },
-  { title: 'Building RESTful APIs with Node.js and Express', issuer: 'LinkedIn', date: 'Apr 2025' },
-  { title: 'Docker on Azure', issuer: 'LinkedIn', date: 'Mar 2025' },
-  { title: 'Learning RxJS', issuer: 'LinkedIn', date: 'Jan 2025' },
-  { title: 'Learn to build e-commerce app with .Net Core and Angular', issuer: 'Udemy', date: 'Jul 2023' },
+  {
+    title: '.NET UI Big Picture: Desktop, ASP.NET and Cross-Platform',
+    issuer: 'LinkedIn',
+    date: 'Nov 2026',
+    note: '',
+    skills: ['User Interface Design', '.NET Framework'],
+  },
+  {
+    title: 'Build a Microservice with Go',
+    issuer: 'LinkedIn',
+    date: 'Jun 2026',
+    note: '',
+    skills: ['Microservices', 'Go'],
+  },
+  {
+    title: 'Learning Go',
+    issuer: 'LinkedIn',
+    date: 'Jun 2026',
+    note: '',
+    skills: ['Go'],
+  },
+  {
+    title: 'Learning RxJS',
+    issuer: 'LinkedIn',
+    date: 'Jan 2025',
+    note: '',
+    skills: ['RxJS'],
+  },
+  {
+    title: 'Learn to build e-commerce app with .Net Core and Angular',
+    issuer: 'Udemy',
+    date: 'Jul 2023',
+    note: '',
+    skills: ['Reactive Forms', 'Angular'],
+  },
 ]
 
 export const awards = [
@@ -290,15 +407,20 @@ export const languages = [
   { name: 'German', level: 'Elementary proficiency' },
 ]
 
+// Sections switched off for now. Remove an id to bring that section back.
+export const hiddenSections = ['about', 'projects', 'skills']
+
+export const isShown = (id: string) => !hiddenSections.includes(id)
+
+// Navigation links. Home, Experience and Recommendations are separate views.
+// Contact details sit in the footer and have no link here.
 export const sections = [
-  { id: 'reviews', label: 'Reviews', status: `${recommendations.length} voices` },
-  { id: 'about', label: 'About', status: `${focusAreas.length} focus areas` },
-  { id: 'experience', label: 'Experience', status: `${experience.length} stops` },
-  { id: 'projects', label: 'Projects', status: `${projects.length} tickets` },
-  { id: 'skills', label: 'Skills', status: `${skillLines.length} lines` },
-  { id: 'credentials', label: 'Credentials', status: `${certifications.length} certificates` },
-  { id: 'contact', label: 'Contact', status: 'Open' },
-]
+  { id: 'home', label: 'Home' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'recommendations', label: 'Recommendations' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+].filter((section) => isShown(section.id))
 
 export const contactItems = [
   {
@@ -306,12 +428,6 @@ export const contactItems = [
     label: 'Email',
     value: 'wajahat.career@gmail.com',
     href: 'mailto:wajahat.career@gmail.com',
-  },
-  {
-    icon: 'phone',
-    label: 'Phone',
-    value: '+49 155 633 98 329',
-    href: 'tel:+4915563398329',
   },
   {
     icon: 'linkedin',
@@ -322,7 +438,7 @@ export const contactItems = [
   {
     icon: 'location',
     label: 'Location',
-    value: 'Am Maselakepark, 13587 Berlin',
-    href: 'https://www.google.com/maps/search/?api=1&query=Am+Maselakepark%2C+13587+Berlin%2C+Germany',
+    value: 'Berlin, Germany',
+    href: 'https://www.google.com/maps/search/?api=1&query=Berlin%2C+Germany',
   },
 ]

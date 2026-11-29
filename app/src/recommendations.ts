@@ -2,35 +2,6 @@
 // sentence inside `paragraphs` exactly so it can be marked in the text.
 export const recommendations = [
   {
-    id: 'dhaneshkumar',
-    name: 'Dhaneshkumar Vaidyasalaparampil',
-    headline: 'Senior Software Engineer at Verbund Pflegehilfe',
-    relation: 'Same team',
-    date: 'May 2026',
-    highlight:
-      'Wajahat is a reliable problem solver who stays calm under pressure, takes ownership of his work, and focuses on long-term solutions.',
-    paragraphs: [
-      'I had the opportunity to work with Wajahat on a full-stack application using .NET and React, and he consistently demonstrated strong technical skills and professionalism. He has solid expertise in backend development, scalable API design, and building clean, maintainable solutions. On the frontend, he delivered responsive and user-friendly React interfaces with a strong focus on usability and code quality.',
-      'Wajahat is a reliable problem solver who stays calm under pressure, takes ownership of his work, and focuses on long-term solutions. He is also a great team player with clear communication and a collaborative mindset. I would highly recommend him as a skilled and dependable full-stack developer.',
-    ],
-  },
-  {
-    id: 'altamas-foziya-khan',
-    name: 'Altamas Foziya Khan',
-    headline: 'Technical Lead · Full Stack Java Developer',
-    relation: 'Same team',
-    date: 'April 2026',
-    highlight: 'What sets Wajahat apart is not just his technical ability, but his approach to problem-solving.',
-    paragraphs: [
-      'I had the opportunity to work closely with Wajahat on a project involving .NET backend services and React-based frontend application, and I can confidently say he is a highly reliable and skilled full-stack developer.',
-      'On the backend side, Wajahat demonstrated strong expertise in .NET, designing clean, maintainable APIs and handling complex business logic with clarity and precision. He consistently wrote well-structured, scalable code and showed a solid understanding of performance and security considerations.',
-      'On the frontend, his work with React stood out for its attention to usability and structure. He built intuitive, responsive interfaces and was thoughtful about state management, component design, and overall user experience.',
-      'What sets Wajahat apart is not just his technical ability, but his approach to problem-solving. He is pragmatic, detail-oriented, and takes ownership of his work. Whether debugging a production issue or designing a new feature, he remains calm, focused, and effective.',
-      'He is also a strong team player—clear in communication, open to feedback, and always willing to support others when needed.',
-      'I would highly recommend Wajahat to any team looking for a dependable full-stack developer with solid .NET and React expertise.',
-    ],
-  },
-  {
     id: 'abid-waqar',
     name: 'Abid Waqar',
     headline: 'Founder & CEO at Gryter',
@@ -53,6 +24,35 @@ export const recommendations = [
       'He is a highly capable engineer who takes ownership, solves complex problems, and consistently delivers high-quality solutions.',
     paragraphs: [
       'I worked with Wajahat as a Software Engineer in the healthcare domain. He is a highly capable engineer who takes ownership, solves complex problems, and consistently delivers high-quality solutions. He is reliable, technically strong, and an effective team player. I strongly recommend Wajahat for software engineering roles.',
+    ],
+  },
+  {
+    id: 'altamas-foziya-khan',
+    name: 'Altamas Foziya Khan',
+    headline: 'Technical Lead · Full Stack Java Developer',
+    relation: 'Same team',
+    date: 'April 2026',
+    highlight: 'What sets Wajahat apart is not just his technical ability, but his approach to problem-solving.',
+    paragraphs: [
+      'I had the opportunity to work closely with Wajahat on a project involving .NET backend services and React-based frontend application, and I can confidently say he is a highly reliable and skilled full-stack developer.',
+      'On the backend side, Wajahat demonstrated strong expertise in .NET, designing clean, maintainable APIs and handling complex business logic with clarity and precision. He consistently wrote well-structured, scalable code and showed a solid understanding of performance and security considerations.',
+      'On the frontend, his work with React stood out for its attention to usability and structure. He built intuitive, responsive interfaces and was thoughtful about state management, component design, and overall user experience.',
+      'What sets Wajahat apart is not just his technical ability, but his approach to problem-solving. He is pragmatic, detail-oriented, and takes ownership of his work. Whether debugging a production issue or designing a new feature, he remains calm, focused, and effective.',
+      'He is also a strong team player—clear in communication, open to feedback, and always willing to support others when needed.',
+      'I would highly recommend Wajahat to any team looking for a dependable full-stack developer with solid .NET and React expertise.',
+    ],
+  },
+  {
+    id: 'dhaneshkumar',
+    name: 'Dhaneshkumar Vaidyasalaparampil',
+    headline: 'Senior Software Engineer at Verbund Pflegehilfe',
+    relation: 'Same team',
+    date: 'May 2026',
+    highlight:
+      'Wajahat is a reliable problem solver who stays calm under pressure, takes ownership of his work, and focuses on long-term solutions.',
+    paragraphs: [
+      'I had the opportunity to work with Wajahat on a full-stack application using .NET and React, and he consistently demonstrated strong technical skills and professionalism. He has solid expertise in backend development, scalable API design, and building clean, maintainable solutions. On the frontend, he delivered responsive and user-friendly React interfaces with a strong focus on usability and code quality.',
+      'Wajahat is a reliable problem solver who stays calm under pressure, takes ownership of his work, and focuses on long-term solutions. He is also a great team player with clear communication and a collaborative mindset. I would highly recommend him as a skilled and dependable full-stack developer.',
     ],
   },
   {
