@@ -47,7 +47,17 @@ function App() {
   const { line, mode, chooseLine, toggleMode } = useTheme()
   const [taps, setTaps] = useState(0)
   const [copied, setCopied] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const nightLine = taps >= NIGHT_LINE_TAPS
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
 
   useEffect(() => {
     document.documentElement.toggleAttribute('data-night', nightLine)
@@ -85,12 +95,13 @@ function App() {
           </a>
         </div>
 
-        <nav className="nav" aria-label="Sections">
+        <nav id="site-nav" className={`nav ${menuOpen ? 'is-open' : ''}`} aria-label="Sections">
           {sections.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
               aria-current={activeSection === section.id ? 'location' : undefined}
+              onClick={() => setMenuOpen(false)}
             >
               {section.label}
             </a>
@@ -118,6 +129,18 @@ function App() {
             aria-label={mode === 'dark' ? 'Switch to day mode' : 'Switch to night mode'}
           >
             {mode === 'dark' ? '☀' : '☾'}
+          </button>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+            </svg>
           </button>
         </div>
       </header>

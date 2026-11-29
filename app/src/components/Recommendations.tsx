@@ -3,6 +3,8 @@ import { linkedin } from '../data'
 import { recommendations } from '../recommendations'
 
 const SWIPE_DISTANCE = 50
+// Phones shorten quotes longer than this to the paragraph with the highlight.
+const LONG_QUOTE = 360
 const total = recommendations.length
 
 const photo = (id: string) => `/recommendations/${id}.png`
@@ -12,7 +14,7 @@ function Quote({ text, highlight }: { text: string; highlight: string }) {
   if (start === -1) return <p>{text}</p>
 
   return (
-    <p>
+    <p className="has-highlight">
       {text.slice(0, start)}
       <mark>{highlight}</mark>
       {text.slice(start + highlight.length)}
@@ -24,6 +26,9 @@ export function Recommendations() {
   const [index, setIndex] = useState(0)
   const swipeStart = useRef<number | null>(null)
   const current = recommendations[index]
+  const [openId, setOpenId] = useState('')
+  const isLong = current.paragraphs.length > 1 && current.paragraphs.join(' ').length > LONG_QUOTE
+  const isOpen = openId === current.id
 
   const go = (next: number) => setIndex((next + total) % total)
 
@@ -78,7 +83,12 @@ export function Recommendations() {
       </div>
 
       <div aria-live="polite">
-        <figure key={current.id} className="card review" onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+        <figure
+          key={current.id}
+          className={`card review ${isLong && !isOpen ? 'is-collapsed' : ''}`}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+        >
           <figcaption>
             <img src={photo(current.id)} alt={current.name} width="100" height="100" />
             <div className="review-author">
@@ -99,6 +109,17 @@ export function Recommendations() {
           </blockquote>
         </figure>
       </div>
+
+      {isLong && (
+        <button
+          type="button"
+          className="button ghost small review-more"
+          aria-expanded={isOpen}
+          onClick={() => setOpenId(isOpen ? '' : current.id)}
+        >
+          {isOpen ? 'Show less' : 'Read full recommendation'}
+        </button>
+      )}
 
       <p className="review-foot">
         <span>

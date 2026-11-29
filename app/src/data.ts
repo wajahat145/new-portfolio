@@ -116,7 +116,7 @@ export const projects = [
     name: 'Instant Mortgage',
     company: 'PRYPCO',
     domain: 'Mortgage',
-    link: '',
+    link: 'https://prypco.com/mortgage',
     impact: 'Backend engineering on PRYPCO’s instant digital mortgage pre-approval product.',
     description:
       'InstaMortgage is designed to help eligible buyers get mortgage pre-approval in just 2 minutes, completely online, with no paperwork or branch visits.',
@@ -242,6 +242,17 @@ export const experience: Stop[] = [
 ]
 
 export const certifications = [
+  // No completion date supplied for these two. The first is an exam-prep course, not the exam certificate.
+  {
+    title: 'Anthropic Claude Certified Developer Foundations (CCDV-F) Cert Prep',
+    issuer: 'Course by Tutorials Dojo · LinkedIn',
+    date: '',
+  },
+  {
+    title: 'Career Essentials in Generative AI by Microsoft and LinkedIn',
+    issuer: 'Learning path · Microsoft and LinkedIn',
+    date: '',
+  },
   { title: '.NET UI Big Picture: Desktop, ASP.NET and Cross-Platform', issuer: 'LinkedIn', date: 'Nov 2026' },
   { title: 'Software Architecture: Patterns for Developers', issuer: 'LinkedIn', date: 'Nov 2026' },
   { title: 'Mastering Observability with OpenTelemetry', issuer: 'LinkedIn', date: 'Nov 2026' },

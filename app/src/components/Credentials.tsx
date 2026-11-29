@@ -1,20 +1,32 @@
+import { useState } from 'react'
 import { awards, certifications, languages, linkedin } from '../data'
 
+// Phones start with this many certificates and offer a button for the rest.
+const PHONE_PREVIEW = 4
+
 export function Credentials() {
+  const [showAll, setShowAll] = useState(false)
+
   return (
     <div className="credentials">
       <article className="card">
         <h4>Licenses & certifications</h4>
-        <ul className="credential-list">
-          {certifications.map((item) => (
-            <li key={item.title}>
+        <ul className={`credential-list certificate-list ${showAll ? 'is-open' : ''}`}>
+          {certifications.map((item, index) => (
+            <li key={item.title} className={index >= PHONE_PREVIEW ? 'is-extra' : undefined}>
               <strong>{item.title}</strong>
-              <span>
-                {item.issuer} · {item.date}
-              </span>
+              <span>{[item.issuer, item.date].filter(Boolean).join(' · ')}</span>
             </li>
           ))}
         </ul>
+        <button
+          type="button"
+          className="button ghost small cert-more"
+          aria-expanded={showAll}
+          onClick={() => setShowAll((value) => !value)}
+        >
+          {showAll ? 'Show fewer' : `Show all ${certifications.length} certificates`}
+        </button>
         <a className="card-link" href={`${linkedin}details/certifications/`} target="_blank" rel="noreferrer">
           View certifications on LinkedIn →
         </a>

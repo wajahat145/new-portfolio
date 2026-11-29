@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { experience } from '../data'
 
 type Stop = (typeof experience)[number]
@@ -34,10 +34,16 @@ function StopDetails({ stop }: { stop: Stop }) {
 export function RouteMap() {
   const [selected, setSelected] = useState(currentStop)
   const [showAll, setShowAll] = useState(false)
+  const details = useRef<HTMLDivElement>(null)
 
   const select = (index: number) => {
     setSelected(index)
     setShowAll(false)
+
+    // With a vertical route the role card can be off screen, so bring it into view.
+    if (window.matchMedia('(max-width: 820px)').matches) {
+      requestAnimationFrame(() => details.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+    }
   }
 
   return (
@@ -73,7 +79,7 @@ export function RouteMap() {
         </button>
       </div>
 
-      <div className="stop-list" aria-live="polite">
+      <div ref={details} className="stop-list" aria-live="polite">
         {showAll ? (
           [...experience].reverse().map((stop) => <StopDetails key={stop.company} stop={stop} />)
         ) : (
